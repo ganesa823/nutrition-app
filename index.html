@@ -1,0 +1,1398 @@
+{\rtf1\ansi\ansicpg932\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ja">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<title>\uc0\u12459 \u12525 \u12522 \u12540 \u65286 \u26628 \u39178 \u31649 \u29702 \u12450 \u12503 \u12522 </title>\
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">\
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css">\
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>\
+<script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>\
+<style>\
+  .tab-content \{ display: none; \}\
+  .active-tab \{ display: block; \}\
+  .tab-button.active \{ background-color: #4F46E5; color: white; \}\
+  .nutrient-bar \{ height: 20px; border-radius: 10px; margin-bottom: 10px; \}\
+  .chart-container \{ position: relative; height: 300px; width: 100%; \}\
+</style>\
+</head>\
+<body class="bg-gray-100 min-h-screen">\
+<div class="container mx-auto px-4 py-8">\
+  <header class="text-center mb-8">\
+    <h1 class="text-3xl font-bold text-indigo-600">\uc0\u12459 \u12525 \u12522 \u12540 \u65286 \u26628 \u39178 \u31649 \u29702 \u12450 \u12503 \u12522 </h1>\
+    <p class="text-gray-600">\uc0\u12354 \u12394 \u12383 \u12398 \u20581 \u24247 \u12434 \u12469 \u12509 \u12540 \u12488 \u12375 \u12414 \u12377 </p>\
+  </header>\
+\
+  <!-- API Key Setup Modal -->\
+  <div id="apiKeyModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center" style="z-index: 100;">\
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">\
+      <h2 class="text-xl font-bold mb-4">API\uc0\u12461 \u12540 \u35373 \u23450 </h2>\
+      <p class="mb-4">\uc0\u12371 \u12398 \u12450 \u12503 \u12522 \u12399 \u39135 \u21697 \u12487 \u12540 \u12479 \u12505 \u12540 \u12473 \u12398 \u21462 \u24471 \u12395 OpenAI API\u12434 \u20351 \u29992 \u12375 \u12414 \u12377 \u12290 \u12354 \u12394 \u12383 \u12398 API\u12461 \u12540 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 </p>\
+      <p class="text-sm text-gray-600 mb-4">\uc0\u8251 API\u12461 \u12540 \u12399 \u12354 \u12394 \u12383 \u12398 \u12502 \u12521 \u12454 \u12470 \u12395 \u26263 \u21495 \u21270 \u12375 \u12390 \u20445 \u23384 \u12373 \u12428 \u12289 \u12469 \u12540 \u12496 \u12540 \u12395 \u12399 \u36865 \u20449 \u12373 \u12428 \u12414 \u12379 \u12435 \u12290 </p>\
+      <div class="mb-4">\
+        <label for="apiKey" class="block text-sm font-medium text-gray-700">OpenAI API\uc0\u12461 \u12540 </label>\
+        <input type="password" id="apiKey" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+      </div>\
+      <div class="flex justify-end">\
+        <button id="saveApiKey" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">\uc0\u20445 \u23384 </button>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Initial User Profile Modal -->\
+  <div id="userProfileModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center" style="z-index: 100;">\
+    <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-lg">\
+      <h2 class="text-xl font-bold mb-4">\uc0\u12503 \u12525 \u12501 \u12451 \u12540 \u12523 \u35373 \u23450 </h2>\
+      <p class="mb-4">\uc0\u12459 \u12525 \u12522 \u12540 \u12392 \u26628 \u39178 \u32032 \u12398 \u30446 \u27161 \u20516 \u12434 \u35336 \u31639 \u12377 \u12427 \u12383 \u12417 \u12395 \u12289 \u20197 \u19979 \u12398 \u24773 \u22577 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 </p>\
+      <div class="space-y-4">\
+        <div>\
+          <label for="gender" class="block text-sm font-medium text-gray-700">\uc0\u24615 \u21029 </label>\
+          <select id="gender" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+            <option value="male">\uc0\u30007 \u24615 </option>\
+            <option value="female">\uc0\u22899 \u24615 </option>\
+            <option value="other">\uc0\u12381 \u12398 \u20182 </option>\
+          </select>\
+        </div>\
+        <div>\
+          <label for="age" class="block text-sm font-medium text-gray-700">\uc0\u24180 \u40802 </label>\
+          <input type="number" id="age" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="1" max="120">\
+        </div>\
+        <div>\
+          <label for="height" class="block text-sm font-medium text-gray-700">\uc0\u36523 \u38263  (cm)</label>\
+          <input type="number" id="height" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="50" max="250">\
+        </div>\
+        <div>\
+          <label for="weight" class="block text-sm font-medium text-gray-700">\uc0\u20307 \u37325  (kg)</label>\
+          <input type="number" id="weight" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="20" max="300">\
+        </div>\
+        <div>\
+          <label for="bodyFat" class="block text-sm font-medium text-gray-700">\uc0\u20307 \u33026 \u32938 \u29575  (%, \u20219 \u24847 )</label>\
+          <input type="number" id="bodyFat" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="1" max="50">\
+        </div>\
+        <div>\
+          <label for="activityLevel" class="block text-sm font-medium text-gray-700">\uc0\u27963 \u21205 \u12524 \u12505 \u12523 </label>\
+          <select id="activityLevel" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+            <option value="1.2">\uc0\u12411 \u12392 \u12435 \u12393 \u36939 \u21205 \u12375 \u12394 \u12356 </option>\
+            <option value="1.375">\uc0\u36605 \u12356 \u36939 \u21205 \u65288 \u36913 1-3\u22238 \u65289 </option>\
+            <option value="1.55">\uc0\u20013 \u31243 \u24230 \u12398 \u36939 \u21205 \u65288 \u36913 3-5\u22238 \u65289 </option>\
+            <option value="1.725">\uc0\u27963 \u30330 \u12395 \u36939 \u21205 \u65288 \u36913 6-7\u22238 \u65289 </option>\
+            <option value="1.9">\uc0\u38750 \u24120 \u12395 \u27963 \u30330 \u65288 \u32905 \u20307 \u21172 \u20685 \u12420 1\u26085 2\u22238 \u12398 \u36939 \u21205 \u65289 </option>\
+          </select>\
+        </div>\
+        <div>\
+          <label for="goal" class="block text-sm font-medium text-gray-700">\uc0\u30446 \u27161 </label>\
+          <select id="goal" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+            <option value="lose">\uc0\u28187 \u37327 </option>\
+            <option value="maintain">\uc0\u32173 \u25345 </option>\
+            <option value="gain">\uc0\u22679 \u37327 </option>\
+          </select>\
+        </div>\
+      </div>\
+      <div class="flex justify-end mt-6">\
+        <button id="saveProfile" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">\uc0\u20445 \u23384 </button>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Main Navigation Tabs -->\
+  <div class="flex border-b border-gray-200 mb-6">\
+    <button id="tab-dashboard" class="tab-button px-4 py-2 font-medium text-sm focus:outline-none active">\uc0\u12480 \u12483 \u12471 \u12517 \u12508 \u12540 \u12489 </button>\
+    <button id="tab-food" class="tab-button px-4 py-2 font-medium text-sm focus:outline-none">\uc0\u39135 \u20107 \u35352 \u37682 </button>\
+    <button id="tab-weight" class="tab-button px-4 py-2 font-medium text-sm focus:outline-none">\uc0\u20307 \u37325 \u31649 \u29702 </button>\
+    <button id="tab-nutrition" class="tab-button px-4 py-2 font-medium text-sm focus:outline-none">\uc0\u26628 \u39178 \u20998 \u26512 </button>\
+    <button id="tab-settings" class="tab-button px-4 py-2 font-medium text-sm focus:outline-none">\uc0\u35373 \u23450 </button>\
+  </div>\
+\
+  <!-- Dashboard Tab -->\
+  <div id="dashboard-content" class="tab-content active-tab">\
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u20170 \u26085 \u12398 \u25666 \u21462 \u12459 \u12525 \u12522 \u12540 </h2>\
+        <div class="flex items-center mb-4">\
+          <div class="w-full bg-gray-200 rounded-full h-5">\
+            <div id="calorie-progress" class="bg-green-500 h-5 rounded-full" style="width: 0%"></div>\
+          </div>\
+          <span id="calorie-text" class="ml-4 font-bold">0 / 0 kcal</span>\
+        </div>\
+        <p id="calorie-remaining" class="text-sm text-gray-600">\uc0\u27531 \u12426 : 0 kcal</p>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">PFC\uc0\u12496 \u12521 \u12531 \u12473 </h2>\
+        <div class="chart-container">\
+          <canvas id="pfc-chart"></canvas>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow md:col-span-2">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u20170 \u26085 \u12398 \u39135 \u20107 \u35352 \u37682 </h2>\
+        <div id="today-meals" class="space-y-2">\
+          <p class="text-gray-500">\uc0\u12414 \u12384 \u39135 \u20107 \u12364 \u35352 \u37682 \u12373 \u12428 \u12390 \u12356 \u12414 \u12379 \u12435 </p>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow md:col-span-2">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u26628 \u39178 \u32032 \u12398 \u25666 \u21462 \u29366 \u27841 </h2>\
+        <div id="nutrients-summary" class="space-y-4">\
+          <!-- Nutrients will be populated here -->\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Food Log Tab -->\
+  <div id="food-content" class="tab-content">\
+    <div class="grid grid-cols-1 gap-6">\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u39135 \u20107 \u12434 \u35352 \u37682 \u12377 \u12427 </h2>\
+        <div class="space-y-4">\
+          <div>\
+            <label for="meal-type" class="block text-sm font-medium text-gray-700">\uc0\u39135 \u20107 \u12479 \u12452 \u12503 </label>\
+            <select id="meal-type" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+              <option value="breakfast">\uc0\u26397 \u39135 </option>\
+              <option value="lunch">\uc0\u26172 \u39135 </option>\
+              <option value="dinner">\uc0\u22805 \u39135 </option>\
+              <option value="snack">\uc0\u38291 \u39135 </option>\
+            </select>\
+          </div>\
+          <div>\
+            <label for="food-name" class="block text-sm font-medium text-gray-700">\uc0\u39135 \u21697 \u21517 </label>\
+            <input type="text" id="food-name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" placeholder="\uc0\u20363 : \u12372 \u12399 \u12435 \u33590 \u30871 1\u26479 ">\
+          </div>\
+          <div>\
+            <label for="food-quantity" class="block text-sm font-medium text-gray-700">\uc0\u37327  (g)</label>\
+            <input type="number" id="food-quantity" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="0">\
+          </div>\
+          <div class="flex justify-between space-x-4">\
+            <button id="get-nutrition-info" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 w-1/2">\
+              \uc0\u26628 \u39178 \u24773 \u22577 \u12434 \u21462 \u24471 \
+            </button>\
+            <button id="add-custom-food" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 w-1/2">\
+              \uc0\u25163 \u21205 \u12391 \u36861 \u21152 \
+            </button>\
+          </div>\
+        </div>\
+        <div id="nutrition-info-container" class="mt-6 hidden">\
+          <h3 class="font-bold text-lg mb-2">\uc0\u26628 \u39178 \u24773 \u22577 </h3>\
+          <div id="nutrition-info" class="space-y-4 border p-4 rounded-lg bg-gray-50">\
+            <!-- API response will be displayed here -->\
+          </div>\
+          <div class="mt-4">\
+            <button id="save-food-log" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full">\
+              \uc0\u35352 \u37682 \u12377 \u12427 \
+            </button>\
+          </div>\
+        </div>\
+        <div id="custom-nutrition-form" class="mt-6 hidden">\
+          <h3 class="font-bold text-lg mb-2">\uc0\u26628 \u39178 \u24773 \u22577 \u12434 \u20837 \u21147 </h3>\
+          <div class="space-y-4">\
+            <div>\
+              <label for="custom-calories" class="block text-sm font-medium text-gray-700">\uc0\u12459 \u12525 \u12522 \u12540  (kcal)</label>\
+              <input type="number" id="custom-calories" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="0">\
+            </div>\
+            <div>\
+              <label for="custom-protein" class="block text-sm font-medium text-gray-700">\uc0\u12479 \u12531 \u12497 \u12463 \u36074  (g)</label>\
+              <input type="number" id="custom-protein" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="0" step="0.1">\
+            </div>\
+            <div>\
+              <label for="custom-fat" class="block text-sm font-medium text-gray-700">\uc0\u33026 \u36074  (g)</label>\
+              <input type="number" id="custom-fat" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="0" step="0.1">\
+            </div>\
+            <div>\
+              <label for="custom-carbs" class="block text-sm font-medium text-gray-700">\uc0\u28845 \u27700 \u21270 \u29289  (g)</label>\
+              <input type="number" id="custom-carbs" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="0" step="0.1">\
+            </div>\
+            <div class="mt-4">\
+              <button id="save-custom-food" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full">\
+                \uc0\u35352 \u37682 \u12377 \u12427 \
+              </button>\
+            </div>\
+          </div>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u39135 \u20107 \u35352 \u37682 \u23653 \u27508 </h2>\
+        <div>\
+          <label for="food-log-date" class="block text-sm font-medium text-gray-700 mb-2">\uc0\u26085 \u20184 \u12434 \u36984 \u25246 </label>\
+          <input type="date" id="food-log-date" class="border border-gray-300 rounded-md shadow-sm p-2">\
+        </div>\
+        <div id="food-log-list" class="mt-4 space-y-4">\
+          <!-- Food logs will be populated here -->\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Weight Management Tab -->\
+  <div id="weight-content" class="tab-content">\
+    <div class="grid grid-cols-1 gap-6">\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u20307 \u37325 \u12539 \u20307 \u33026 \u32938 \u12434 \u35352 \u37682 \u12377 \u12427 </h2>\
+        <div class="space-y-4">\
+          <div>\
+            <label for="weight-date" class="block text-sm font-medium text-gray-700">\uc0\u26085 \u20184 </label>\
+            <input type="date" id="weight-date" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+          </div>\
+          <div>\
+            <label for="weight-value" class="block text-sm font-medium text-gray-700">\uc0\u20307 \u37325  (kg)</label>\
+            <input type="number" id="weight-value" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="20" max="300" step="0.1">\
+          </div>\
+          <div>\
+            <label for="body-fat-value" class="block text-sm font-medium text-gray-700">\uc0\u20307 \u33026 \u32938 \u29575  (%)</label>\
+            <input type="number" id="body-fat-value" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="1" max="50" step="0.1">\
+          </div>\
+          <div>\
+            <button id="save-weight-log" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 w-full">\
+              \uc0\u35352 \u37682 \u12377 \u12427 \
+            </button>\
+          </div>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u20307 \u37325 \u25512 \u31227 </h2>\
+        <div class="chart-container">\
+          <canvas id="weight-chart"></canvas>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u20307 \u33026 \u32938 \u29575 \u25512 \u31227 </h2>\
+        <div class="chart-container">\
+          <canvas id="body-fat-chart"></canvas>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u35352 \u37682 \u23653 \u27508 </h2>\
+        <div id="weight-log-list" class="space-y-2">\
+          <!-- Weight logs will be populated here -->\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Nutrition Analysis Tab -->\
+  <div id="nutrition-content" class="tab-content">\
+    <div class="grid grid-cols-1 gap-6">\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u26628 \u39178 \u25666 \u21462 \u20998 \u26512 </h2>\
+        <div>\
+          <label for="nutrition-date" class="block text-sm font-medium text-gray-700 mb-2">\uc0\u26085 \u20184 \u12434 \u36984 \u25246 </label>\
+          <input type="date" id="nutrition-date" class="border border-gray-300 rounded-md shadow-sm p-2">\
+        </div>\
+        <div id="nutrition-analysis" class="mt-6">\
+          <h3 class="font-bold text-lg mb-2">PFC\uc0\u12496 \u12521 \u12531 \u12473 </h3>\
+          <div class="chart-container">\
+            <canvas id="nutrition-pfc-chart"></canvas>\
+          </div>\
+          <h3 class="font-bold text-lg mt-6 mb-2">\uc0\u26628 \u39178 \u32032 \u35443 \u32048 </h3>\
+          <div id="detailed-nutrients" class="space-y-4">\
+            <!-- Detailed nutrients will be populated here -->\
+          </div>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u26628 \u39178 \u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 </h2>\
+        <div id="nutrition-feedback-container">\
+          <p class="text-gray-500 mb-4">\uc0\u26628 \u39178 \u20998 \u26512 \u12434 \u21462 \u24471 \u12377 \u12427 \u12395 \u12399 \u26085 \u20184 \u12434 \u36984 \u25246 \u12375 \u12390 \u12300 \u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u12434 \u21462 \u24471 \u12301 \u12508 \u12479 \u12531 \u12434 \u12463 \u12522 \u12483 \u12463 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 </p>\
+          <button id="get-nutrition-feedback" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">\
+            \uc0\u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u12434 \u21462 \u24471 \
+          </button>\
+          <div id="nutrition-feedback" class="mt-4 p-4 border rounded-lg bg-gray-50">\
+            <!-- Nutrition feedback will be populated here -->\
+          </div>\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+\
+  <!-- Settings Tab -->\
+  <div id="settings-content" class="tab-content">\
+    <div class="grid grid-cols-1 gap-6">\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u12503 \u12525 \u12501 \u12451 \u12540 \u12523 \u35373 \u23450 </h2>\
+        <div class="space-y-4">\
+          <div>\
+            <label for="settings-gender" class="block text-sm font-medium text-gray-700">\uc0\u24615 \u21029 </label>\
+            <select id="settings-gender" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+              <option value="male">\uc0\u30007 \u24615 </option>\
+              <option value="female">\uc0\u22899 \u24615 </option>\
+              <option value="other">\uc0\u12381 \u12398 \u20182 </option>\
+            </select>\
+          </div>\
+          <div>\
+            <label for="settings-age" class="block text-sm font-medium text-gray-700">\uc0\u24180 \u40802 </label>\
+            <input type="number" id="settings-age" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="1" max="120">\
+          </div>\
+          <div>\
+            <label for="settings-height" class="block text-sm font-medium text-gray-700">\uc0\u36523 \u38263  (cm)</label>\
+            <input type="number" id="settings-height" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" min="50" max="250">\
+          </div>\
+          <div>\
+            <label for="settings-activity" class="block text-sm font-medium text-gray-700">\uc0\u27963 \u21205 \u12524 \u12505 \u12523 </label>\
+            <select id="settings-activity" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+              <option value="1.2">\uc0\u12411 \u12392 \u12435 \u12393 \u36939 \u21205 \u12375 \u12394 \u12356 </option>\
+              <option value="1.375">\uc0\u36605 \u12356 \u36939 \u21205 \u65288 \u36913 1-3\u22238 \u65289 </option>\
+              <option value="1.55">\uc0\u20013 \u31243 \u24230 \u12398 \u36939 \u21205 \u65288 \u36913 3-5\u22238 \u65289 </option>\
+              <option value="1.725">\uc0\u27963 \u30330 \u12395 \u36939 \u21205 \u65288 \u36913 6-7\u22238 \u65289 </option>\
+              <option value="1.9">\uc0\u38750 \u24120 \u12395 \u27963 \u30330 \u65288 \u32905 \u20307 \u21172 \u20685 \u12420 1\u26085 2\u22238 \u12398 \u36939 \u21205 \u65289 </option>\
+            </select>\
+          </div>\
+          <div>\
+            <label for="settings-goal" class="block text-sm font-medium text-gray-700">\uc0\u30446 \u27161 </label>\
+            <select id="settings-goal" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">\
+              <option value="lose">\uc0\u28187 \u37327 </option>\
+              <option value="maintain">\uc0\u32173 \u25345 </option>\
+              <option value="gain">\uc0\u22679 \u37327 </option>\
+            </select>\
+          </div>\
+          <div>\
+            <button id="update-profile" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 w-full">\
+              \uc0\u26356 \u26032 \u12377 \u12427 \
+            </button>\
+          </div>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">API\uc0\u12461 \u12540 \u35373 \u23450 </h2>\
+        <p class="text-sm text-gray-600 mb-4">OpenAI API\uc0\u12461 \u12540 \u12399 \u26263 \u21495 \u21270 \u12373 \u12428 \u12390 \u20445 \u23384 \u12373 \u12428 \u12414 \u12377 \u12290 API\u12461 \u12540 \u12399 \u22793 \u26356 \u12377 \u12427 \u12414 \u12391 \u20445 \u25345 \u12373 \u12428 \u12414 \u12377 \u12290 </p>\
+        <div class="space-y-4">\
+          <div>\
+            <label for="settings-api-key" class="block text-sm font-medium text-gray-700">OpenAI API\uc0\u12461 \u12540 </label>\
+            <input type="password" id="settings-api-key" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" placeholder="sk-...">\
+          </div>\
+          <div>\
+            <button id="update-api-key" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 w-full">\
+              API\uc0\u12461 \u12540 \u12434 \u26356 \u26032 \
+            </button>\
+          </div>\
+        </div>\
+      </div>\
+      <div class="bg-white p-4 rounded-lg shadow">\
+        <h2 class="text-xl font-bold mb-4">\uc0\u12487 \u12540 \u12479 \u31649 \u29702 </h2>\
+        <div class="space-y-4">\
+          <div>\
+            <button id="export-data" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 w-full">\
+              \uc0\u12487 \u12540 \u12479 \u12434 \u12456 \u12463 \u12473 \u12509 \u12540 \u12488 \
+            </button>\
+          </div>\
+          <div>\
+            <button id="import-data" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 w-full">\
+              \uc0\u12487 \u12540 \u12479 \u12434 \u12452 \u12531 \u12509 \u12540 \u12488 \
+            </button>\
+            <input type="file" id="import-file" class="hidden" accept=".json">\
+          </div>\
+          <div>\
+            <button id="reset-data" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 w-full">\
+              \uc0\u12377 \u12409 \u12390 \u12398 \u12487 \u12540 \u12479 \u12434 \u12522 \u12475 \u12483 \u12488 \
+            </button>\
+          </div>\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+</div>\
+\
+<script>\
+// \uc0\u26263 \u21495 \u21270 \u12461 \u12540 \u65288 \u12521 \u12531 \u12480 \u12512 \u29983 \u25104 \u65289 \
+const encryptionKey = localStorage.getItem('encryptionKey') ||\
+  [...Array(32)].map(() => Math.floor(Math.random() * 36).toString(36)).join('');\
+if (!localStorage.getItem('encryptionKey')) \{\
+  localStorage.setItem('encryptionKey', encryptionKey);\
+\}\
+// \uc0\u26263 \u21495 \u21270 /\u24489 \u21495 \u21270 \u38306 \u25968 \
+function encryptData(data) \{\
+  return CryptoJS.AES.encrypt(JSON.stringify(data), encryptionKey).toString();\
+\}\
+function decryptData(ciphertext) \{\
+  try \{\
+    const bytes = CryptoJS.AES.decrypt(ciphertext, encryptionKey);\
+    return JSON.parse(bytes.toString(CryptoJS.enc.Utf8));\
+  \} catch (e) \{\
+    console.error('Decryption failed:', e);\
+    return null;\
+  \}\
+\}\
+// \uc0\u12525 \u12540 \u12459 \u12523 \u12473 \u12488 \u12524 \u12540 \u12472 \u25805 \u20316 \u12398 \u12521 \u12483 \u12497 \u12540 \u38306 \u25968 \
+function saveToLocalStorage(key, data) \{\
+  localStorage.setItem(key, encryptData(data));\
+\}\
+function getFromLocalStorage(key) \{\
+  const data = localStorage.getItem(key);\
+  if (!data) return null;\
+  return decryptData(data);\
+\}\
+// \uc0\u12450 \u12503 \u12522 \u12398 \u29366 \u24907 \u31649 \u29702 \
+const state = \{\
+  profile: getFromLocalStorage('userProfile') || null,\
+  apiKey: getFromLocalStorage('apiKey') || null,\
+  foodLogs: getFromLocalStorage('foodLogs') || \{\},\
+  weightLogs: getFromLocalStorage('weightLogs') || [],\
+  currentDate: new Date().toISOString().split('T')[0],\
+  tempNutritionInfo: null\
+\};\
+// \uc0\u21021 \u26399 \u21270 \u38306 \u25968 \
+function initApp() \{\
+  document.getElementById('food-log-date').value = state.currentDate;\
+  document.getElementById('weight-date').value = state.currentDate;\
+  document.getElementById('nutrition-date').value = state.currentDate;\
+  if (!state.apiKey) \{\
+    document.getElementById('apiKeyModal').style.display = 'flex';\
+  \} else \{\
+    document.getElementById('apiKeyModal').style.display = 'none';\
+  \}\
+  if (!state.profile) \{\
+    document.getElementById('userProfileModal').style.display = 'flex';\
+  \} else \{\
+    populateSettingsProfile();\
+  \}\
+  updateDashboard();\
+  updateFoodLogDisplay();\
+  updateWeightLogDisplay();\
+  updateNutritionAnalysis();\
+\}\
+// \uc0\u35373 \u23450 \u30011 \u38754 \u12395 \u12503 \u12525 \u12501 \u12451 \u12540 \u12523 \u24773 \u22577 \u12434 \u34920 \u31034 \
+function populateSettingsProfile() \{\
+  if (!state.profile) return;\
+  document.getElementById('settings-gender').value = state.profile.gender;\
+  document.getElementById('settings-age').value = state.profile.age;\
+  document.getElementById('settings-height').value = state.profile.height;\
+  document.getElementById('settings-activity').value = state.profile.activityLevel;\
+  document.getElementById('settings-goal').value = state.profile.goal;\
+\}\
+// API\uc0\u12461 \u12540 \u20445 \u23384 \u12495 \u12531 \u12489 \u12521 \u12540 \
+document.getElementById('saveApiKey').addEventListener('click', function() \{\
+  const apiKey = document.getElementById('apiKey').value.trim();\
+  if (!apiKey) \{\
+    alert('API\uc0\u12461 \u12540 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 ');\
+    return;\
+  \}\
+  state.apiKey = apiKey;\
+  saveToLocalStorage('apiKey', apiKey);\
+  document.getElementById('apiKeyModal').style.display = 'none';\
+  document.getElementById('settings-api-key').value = apiKey;\
+\});\
+// \uc0\u12503 \u12525 \u12501 \u12451 \u12540 \u12523 \u20445 \u23384 \u12495 \u12531 \u12489 \u12521 \u12540 \
+document.getElementById('saveProfile').addEventListener('click', function() \{\
+  const gender = document.getElementById('gender').value;\
+  const age = parseInt(document.getElementById('age').value);\
+  const height = parseFloat(document.getElementById('height').value);\
+  const weight = parseFloat(document.getElementById('weight').value);\
+  const bodyFat = parseFloat(document.getElementById('bodyFat').value) || 0;\
+  const activityLevel = parseFloat(document.getElementById('activityLevel').value);\
+  const goal = document.getElementById('goal').value;\
+  if (!age || !height || !weight || !activityLevel) \{\
+    alert('\uc0\u24517 \u38920 \u38917 \u30446 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 ');\
+    return;\
+  \}\
+  let bmr;\
+  if (gender === 'male') \{\
+    bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);\
+  \} else \{\
+    bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);\
+  \}\
+  let tdee = bmr * activityLevel;\
+  let targetCalories;\
+  if (goal === 'lose') \{\
+    targetCalories = tdee - 500;\
+  \} else if (goal === 'gain') \{\
+    targetCalories = tdee + 500;\
+  \} else \{\
+    targetCalories = tdee;\
+  \}\
+  const proteinRatio = 0.20;\
+  const fatRatio = 0.30;\
+  const carbRatio = 0.50;\
+  const proteinCal = targetCalories * proteinRatio;\
+  const fatCal = targetCalories * fatRatio;\
+  const carbCal = targetCalories * carbRatio;\
+  const proteinGrams = proteinCal / 4;\
+  const fatGrams = fatCal / 9;\
+  const carbGrams = carbCal / 4;\
+  const profile = \{\
+    gender, age, height, weight, bodyFat, activityLevel, goal, bmr, tdee, targetCalories,\
+    macros: \{\
+      protein: Math.round(proteinGrams),\
+      fat: Math.round(fatGrams),\
+      carbs: Math.round(carbGrams)\
+    \}\
+  \};\
+  state.profile = profile;\
+  saveToLocalStorage('userProfile', profile);\
+  const today = new Date().toISOString().split('T')[0];\
+  const weightLog = \{ date: today, weight: weight, bodyFat: bodyFat || null \};\
+  if (!state.weightLogs.find(log => log.date === today)) \{\
+    state.weightLogs.push(weightLog);\
+    state.weightLogs.sort((a, b) => new Date(a.date) - new Date(b.date));\
+    saveToLocalStorage('weightLogs', state.weightLogs);\
+  \}\
+  document.getElementById('userProfileModal').style.display = 'none';\
+  populateSettingsProfile();\
+  updateDashboard();\
+  updateWeightLogDisplay();\
+\});\
+// \uc0\u12479 \u12502 \u20999 \u12426 \u26367 \u12360 \
+const tabButtons = document.querySelectorAll('.tab-button');\
+const tabContents = document.querySelectorAll('.tab-content');\
+tabButtons.forEach(button => \{\
+  button.addEventListener('click', function() \{\
+    const tabId = this.id.replace('tab-', '');\
+    tabButtons.forEach(btn => btn.classList.remove('active'));\
+    this.classList.add('active');\
+    tabContents.forEach(content => content.classList.remove('active-tab'));\
+    document.getElementById(`$\{tabId\}-content`).classList.add('active-tab');\
+    if (tabId === 'dashboard') \{\
+      updateDashboard();\
+    \} else if (tabId === 'food') \{\
+      updateFoodLogDisplay();\
+    \} else if (tabId === 'weight') \{\
+      updateWeightLogDisplay();\
+    \} else if (tabId === 'nutrition') \{\
+      updateNutritionAnalysis();\
+    \}\
+  \});\
+\});\
+// \uc0\u12480 \u12483 \u12471 \u12517 \u12508 \u12540 \u12489 \u26356 \u26032 \
+function updateDashboard() \{\
+  if (!state.profile) return;\
+  const today = new Date().toISOString().split('T')[0];\
+  const todayFoods = state.foodLogs[today] || [];\
+  const consumedCalories = todayFoods.reduce((total, food) => total + food.calories, 0);\
+  const targetCalories = state.profile.targetCalories;\
+  const caloriePercentage = Math.min(Math.round((consumedCalories / targetCalories) * 100), 100);\
+  document.getElementById('calorie-progress').style.width = `$\{caloriePercentage\}%`;\
+  document.getElementById('calorie-text').textContent = `$\{Math.round(consumedCalories)\} / $\{Math.round(targetCalories)\} kcal`;\
+  document.getElementById('calorie-remaining').textContent = `\uc0\u27531 \u12426 : $\{Math.round(targetCalories - consumedCalories)\} kcal`;\
+  updatePFCChart('pfc-chart', todayFoods);\
+  const todayMealsContainer = document.getElementById('today-meals');\
+  if (todayFoods.length === 0) \{\
+    todayMealsContainer.innerHTML = '<p class="text-gray-500">\uc0\u12414 \u12384 \u39135 \u20107 \u12364 \u35352 \u37682 \u12373 \u12428 \u12390 \u12356 \u12414 \u12379 \u12435 </p>';\
+  \} else \{\
+    todayMealsContainer.innerHTML = '';\
+    const mealGroups = \{\
+      breakfast: \{ title: '\uc0\u26397 \u39135 ', items: [] \},\
+      lunch: \{ title: '\uc0\u26172 \u39135 ', items: [] \},\
+      dinner: \{ title: '\uc0\u22805 \u39135 ', items: [] \},\
+      snack: \{ title: '\uc0\u38291 \u39135 ', items: [] \}\
+    \};\
+    todayFoods.forEach(food => \{\
+      mealGroups[food.mealType].items.push(food);\
+    \});\
+    for (const [_, group] of Object.entries(mealGroups)) \{\
+      if (group.items.length > 0) \{\
+        const mealSection = document.createElement('div');\
+        mealSection.className = 'mb-4';\
+        mealSection.innerHTML = `<h3 class="font-bold text-md mb-2">$\{group.title\}</h3>`;\
+        const foodList = document.createElement('ul');\
+        foodList.className = 'space-y-1';\
+        group.items.forEach(food => \{\
+          const foodItem = document.createElement('li');\
+          foodItem.className = 'flex justify-between';\
+          foodItem.innerHTML = `\
+            <span>$\{food.name\} ($\{food.quantity\}g)</span>\
+            <span>$\{Math.round(food.calories)\} kcal</span>\
+          `;\
+          foodList.appendChild(foodItem);\
+        \});\
+        mealSection.appendChild(foodList);\
+        todayMealsContainer.appendChild(mealSection);\
+      \}\
+    \}\
+  \}\
+  updateNutrientsSummary(todayFoods);\
+\}\
+// PFC\uc0\u12496 \u12521 \u12531 \u12473 \u12481 \u12515 \u12540 \u12488 \u26356 \u26032 \
+function updatePFCChart(chartId, foods) \{\
+  const ctx = document.getElementById(chartId).getContext('2d');\
+  if (window[chartId]) \{ window[chartId].destroy(); \}\
+  const consumedProtein = foods.reduce((total, food) => total + (food.protein || 0), 0);\
+  const consumedFat = foods.reduce((total, food) => total + (food.fat || 0), 0);\
+  const consumedCarbs = foods.reduce((total, food) => total + (food.carbs || 0), 0);\
+  const targetProtein = state.profile.macros.protein;\
+  const targetFat = state.profile.macros.fat;\
+  const targetCarbs = state.profile.macros.carbs;\
+  const proteinCal = consumedProtein * 4;\
+  const fatCal = consumedFat * 9;\
+  const carbsCal = consumedCarbs * 4;\
+  const totalCal = proteinCal + fatCal + carbsCal;\
+  const proteinPercentage = totalCal > 0 ? Math.round((proteinCal / totalCal) * 100) : 0;\
+  const fatPercentage = totalCal > 0 ? Math.round((fatCal / totalCal) * 100) : 0;\
+  const carbsPercentage = totalCal > 0 ? Math.round((carbsCal / totalCal) * 100) : 0;\
+  const data = \{\
+    labels: [\
+      `\uc0\u12479 \u12531 \u12497 \u12463 \u36074  $\{proteinPercentage\}%`,\
+      `\uc0\u33026 \u36074  $\{fatPercentage\}%`,\
+      `\uc0\u28845 \u27700 \u21270 \u29289  $\{carbsPercentage\}%`\
+    ],\
+    datasets: [\{\
+      data: [consumedProtein, consumedFat, consumedCarbs],\
+      backgroundColor: ['#4F46E5', '#F59E0B', '#10B981'],\
+      hoverBackgroundColor: ['#4338CA', '#D97706', '#059669']\
+    \}]\
+  \};\
+  const options = \{\
+    responsive: true,\
+    maintainAspectRatio: false,\
+    plugins: \{\
+      legend: \{\
+        position: 'bottom',\
+        labels: \{ font: \{ size: 12 \} \}\
+      \},\
+      tooltip: \{\
+        callbacks: \{\
+          label: function(context) \{\
+            const label = context.label || '';\
+            const value = context.raw || 0;\
+            const target = [targetProtein, targetFat, targetCarbs][context.dataIndex];\
+            return `$\{label\}: $\{value\}g / \uc0\u30446 \u27161 : $\{target\}g`;\
+          \}\
+        \}\
+      \}\
+    \}\
+  \};\
+  window[chartId] = new Chart(ctx, \{\
+    type: 'doughnut',\
+    data: data,\
+    options: options\
+  \});\
+\}\
+// \uc0\u26628 \u39178 \u32032 \u12469 \u12510 \u12522 \u12540 \u26356 \u26032 \
+function updateNutrientsSummary(foods) \{\
+  const nutrientsContainer = document.getElementById('nutrients-summary');\
+  nutrientsContainer.innerHTML = '';\
+  if (!state.profile) return;\
+  const consumedProtein = foods.reduce((total, food) => total + (food.protein || 0), 0);\
+  const consumedFat = foods.reduce((total, food) => total + (food.fat || 0), 0);\
+  const consumedCarbs = foods.reduce((total, food) => total + (food.carbs || 0), 0);\
+  const targetProtein = state.profile.macros.protein;\
+  const targetFat = state.profile.macros.fat;\
+  const targetCarbs = state.profile.macros.carbs;\
+  createNutrientBar(nutrientsContainer, '\uc0\u12479 \u12531 \u12497 \u12463 \u36074 ', consumedProtein, targetProtein, 'g', '#4F46E5');\
+  createNutrientBar(nutrientsContainer, '\uc0\u33026 \u36074 ', consumedFat, targetFat, 'g', '#F59E0B');\
+  createNutrientBar(nutrientsContainer, '\uc0\u28845 \u27700 \u21270 \u29289 ', consumedCarbs, targetCarbs, 'g', '#10B981');\
+  const otherNutrients = [\
+    \{ name: '\uc0\u39135 \u29289 \u32330 \u32173 ', key: 'fiber', target: 20, unit: 'g', color: '#6366F1' \},\
+    \{ name: '\uc0\u31958 \u36074 ', key: 'sugar', target: 25, unit: 'g', color: '#8B5CF6' \},\
+    \{ name: '\uc0\u12490 \u12488 \u12522 \u12454 \u12512 ', key: 'sodium', target: 2300, unit: 'mg', color: '#EC4899' \},\
+    \{ name: '\uc0\u12459 \u12522 \u12454 \u12512 ', key: 'potassium', target: 3500, unit: 'mg', color: '#F43F5E' \},\
+    \{ name: '\uc0\u12459 \u12523 \u12471 \u12454 \u12512 ', key: 'calcium', target: 800, unit: 'mg', color: '#14B8A6' \},\
+    \{ name: '\uc0\u37444 \u20998 ', key: 'iron', target: 8, unit: 'mg', color: '#0EA5E9' \},\
+  ];\
+  otherNutrients.forEach(nutrient => \{\
+    const consumed = foods.reduce((total, food) => total + (food[nutrient.key] || 0), 0);\
+    if (consumed > 0) \{\
+      createNutrientBar(nutrientsContainer, nutrient.name, consumed, nutrient.target, nutrient.unit, nutrient.color);\
+    \}\
+  \});\
+\}\
+// \uc0\u26628 \u39178 \u32032 \u12496 \u12540 \u20316 \u25104 \
+function createNutrientBar(container, name, value, target, unit, color) \{\
+  const percentage = Math.min(Math.round((value / target) * 100), 100);\
+  const nutrientDiv = document.createElement('div');\
+  nutrientDiv.innerHTML = `\
+    <div class="flex justify-between mb-1">\
+      <span class="font-medium">$\{name\}</span>\
+      <span>$\{Math.round(value)\} / $\{target\} $\{unit\}</span>\
+    </div>\
+    <div class="w-full bg-gray-200 rounded-full">\
+      <div class="nutrient-bar" style="width: $\{percentage\}%; background-color: $\{color\};"></div>\
+    </div>\
+  `;\
+  container.appendChild(nutrientDiv);\
+\}\
+// API\uc0\u21628 \u12403 \u20986 \u12375 \u29992 \u38306 \u25968 \
+async function callOpenAI(prompt) \{\
+  try \{\
+    const response = await fetch('https://api.openai.com/v1/chat/completions', \{\
+      method: 'POST',\
+      headers: \{\
+        'Content-Type': 'application/json',\
+        'Authorization': `Bearer $\{state.apiKey\}`\
+      \},\
+      body: JSON.stringify(\{\
+        model: 'gpt-3.5-turbo',\
+        messages: [\
+          \{ role: 'system', content: '\uc0\u12354 \u12394 \u12383 \u12399 \u26628 \u39178 \u24773 \u22577 \u12398 \u23554 \u38272 \u23478 \u12391 \u12377 \u12290 \u36074 \u21839 \u12395 \u23550 \u12375 \u12390 \u31777 \u28500 \u12395 \u22238 \u31572 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 ' \},\
+          \{ role: 'user', content: prompt \}\
+        ],\
+        temperature: 0.7\
+      \})\
+    \});\
+    if (!response.ok) \{ throw new Error('API\uc0\u21628 \u12403 \u20986 \u12375 \u12456 \u12521 \u12540 : ' + response.statusText); \}\
+    const data = await response.json();\
+    return data.choices[0].message.content;\
+  \} catch (error) \{\
+    console.error('OpenAI API\uc0\u21628 \u12403 \u20986 \u12375 \u12456 \u12521 \u12540 :', error);\
+    return null;\
+  \}\
+\}\
+// \uc0\u26628 \u39178 \u24773 \u22577 \u12434 \u21462 \u24471 \
+document.getElementById('get-nutrition-info').addEventListener('click', async function() \{\
+  const foodName = document.getElementById('food-name').value.trim();\
+  const quantity = document.getElementById('food-quantity').value.trim();\
+  if (!foodName) \{ alert('\uc0\u39135 \u21697 \u21517 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 '); return; \}\
+  if (!quantity) \{ alert('\uc0\u37327 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 '); return; \}\
+  if (!state.apiKey) \{ alert('API\uc0\u12461 \u12540 \u12364 \u35373 \u23450 \u12373 \u12428 \u12390 \u12356 \u12414 \u12379 \u12435 \u12290 \u35373 \u23450 \u12479 \u12502 \u12363 \u12425 \u35373 \u23450 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 '); return; \}\
+  const nutritionInfoContainer = document.getElementById('nutrition-info-container');\
+  const nutritionInfo = document.getElementById('nutrition-info');\
+  nutritionInfoContainer.classList.remove('hidden');\
+  nutritionInfo.innerHTML = '<p class="text-center">\uc0\u12487 \u12540 \u12479 \u12434 \u21462 \u24471 \u20013 ...</p>';\
+  document.getElementById('custom-nutrition-form').classList.add('hidden');\
+  const prompt = `\
+            \uc0\u12300 $\{foodName\}\u12301 $\{quantity\}g\u12398 \u26628 \u39178 \u24773 \u22577 \u12434 \u25945 \u12360 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 \
+            \uc0\u20197 \u19979 \u12398 \u24418 \u24335 \u12391 \u22238 \u31572 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u65306 \
+            \
+            \uc0\u12459 \u12525 \u12522 \u12540 : [kcal]\
+            \uc0\u12479 \u12531 \u12497 \u12463 \u36074 : [g]\
+            \uc0\u33026 \u36074 : [g]\
+            \uc0\u28845 \u27700 \u21270 \u29289 : [g]\
+            \uc0\u39135 \u29289 \u32330 \u32173 : [g]\
+            \uc0\u12490 \u12488 \u12522 \u12454 \u12512 : [mg]\
+            \uc0\u12459 \u12522 \u12454 \u12512 : [mg]\
+            \uc0\u12499 \u12479 \u12511 \u12531 A: [\u956 g]\
+            \uc0\u12499 \u12479 \u12511 \u12531 C: [mg]\
+            \uc0\u12459 \u12523 \u12471 \u12454 \u12512 : [mg]\
+            \uc0\u37444 \u20998 : [mg]\
+            \
+            \uc0\u20182 \u12395 \u37325 \u35201 \u12394 \u26628 \u39178 \u32032 \u12364 \u12354 \u12428 \u12400 \u36861 \u21152 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 \u25968 \u20516 \u12398 \u12415 \u12434 \u36820 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 \
+            `;\
+  try \{\
+    const response = await callOpenAI(prompt);\
+    if (!response) \{ throw new Error('API\uc0\u12363 \u12425 \u12398 \u24540 \u31572 \u12364 \u12354 \u12426 \u12414 \u12379 \u12435 '); \}\
+    const nutritionData = parseNutritionInfo(response);\
+    if (!nutritionData || !nutritionData.calories) \{ throw new Error('\uc0\u26628 \u39178 \u24773 \u22577 \u12434 \u27491 \u12375 \u12367 \u21462 \u24471 \u12391 \u12365 \u12414 \u12379 \u12435 \u12391 \u12375 \u12383 '); \}\
+    nutritionInfo.innerHTML = '';\
+    const nutritionTable = document.createElement('table');\
+    nutritionTable.className = 'w-full';\
+    Object.entries(nutritionData).forEach(([key, value]) => \{\
+      if (value) \{\
+        const row = document.createElement('tr');\
+        row.innerHTML = `\
+            <td class="py-2 font-medium">$\{formatNutrientName(key)\}</td>\
+            <td class="py-2 text-right">$\{value\} $\{getNutrientUnit(key)\}</td>\
+          `;\
+        nutritionTable.appendChild(row);\
+      \}\
+    \});\
+    nutritionInfo.appendChild(nutritionTable);\
+    state.tempNutritionInfo = \{ name: foodName, quantity: parseFloat(quantity), ...nutritionData \};\
+    document.getElementById('save-food-log').disabled = false;\
+  \} catch (error) \{\
+    console.error('\uc0\u26628 \u39178 \u24773 \u22577 \u21462 \u24471 \u12456 \u12521 \u12540 :', error);\
+    nutritionInfo.innerHTML = `\
+          <p class="text-red-500">\uc0\u26628 \u39178 \u24773 \u22577 \u12434 \u21462 \u24471 \u12391 \u12365 \u12414 \u12379 \u12435 \u12391 \u12375 \u12383 \u12290 </p>\
+          <p class="text-sm text-gray-600">\uc0\u25163 \u21205 \u12391 \u36861 \u21152 \u12377 \u12427 \u12371 \u12392 \u12418 \u12391 \u12365 \u12414 \u12377 \u12290 </p>\
+          <button id="show-custom-form" class="mt-2 bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">\
+            \uc0\u25163 \u21205 \u12391 \u36861 \u21152 \
+          </button>\
+        `;\
+    document.getElementById('show-custom-form').addEventListener('click', function() \{\
+      document.getElementById('nutrition-info-container').classList.add('hidden');\
+      document.getElementById('custom-nutrition-form').classList.remove('hidden');\
+    \});\
+  \}\
+\});\
+// \uc0\u25163 \u21205 \u12391 \u36861 \u21152 \u12508 \u12479 \u12531 \
+document.getElementById('add-custom-food').addEventListener('click', function() \{\
+  document.getElementById('nutrition-info-container').classList.add('hidden');\
+  document.getElementById('custom-nutrition-form').classList.remove('hidden');\
+\});\
+// \uc0\u26628 \u39178 \u24773 \u22577 \u12434 \u12497 \u12540 \u12473 \
+function parseNutritionInfo(text) \{\
+  const lines = text.split('\\n');\
+  const nutritionData = \{\};\
+  lines.forEach(line => \{\
+    const match = line.match(/(.+?):\\s*([0-9.]+)/);\
+    if (match) \{\
+      const name = match[1].trim().toLowerCase();\
+      const value = parseFloat(match[2]);\
+      const keyMap = \{\
+        '\uc0\u12459 \u12525 \u12522 \u12540 ': 'calories',\
+        '\uc0\u12479 \u12531 \u12497 \u12463 \u36074 ': 'protein',\
+        '\uc0\u33026 \u36074 ': 'fat',\
+        '\uc0\u28845 \u27700 \u21270 \u29289 ': 'carbs',\
+        '\uc0\u39135 \u29289 \u32330 \u32173 ': 'fiber',\
+        '\uc0\u12490 \u12488 \u12522 \u12454 \u12512 ': 'sodium',\
+        '\uc0\u12459 \u12522 \u12454 \u12512 ': 'potassium',\
+        '\uc0\u12499 \u12479 \u12511 \u12531 a': 'vitaminA',\
+        '\uc0\u12499 \u12479 \u12511 \u12531 c': 'vitaminC',\
+        '\uc0\u12459 \u12523 \u12471 \u12454 \u12512 ': 'calcium',\
+        '\uc0\u37444 \u20998 ': 'iron'\
+      \};\
+      for (const [ja, en] of Object.entries(keyMap)) \{\
+        if (name.includes(ja.toLowerCase())) \{\
+          nutritionData[en] = value;\
+          break;\
+        \}\
+      \}\
+    \}\
+  \});\
+  return nutritionData;\
+\}\
+// \uc0\u26628 \u39178 \u32032 \u21517 \u12434 \u12501 \u12457 \u12540 \u12510 \u12483 \u12488 \
+function formatNutrientName(key) \{\
+  const nameMap = \{\
+    'calories': '\uc0\u12459 \u12525 \u12522 \u12540 ',\
+    'protein': '\uc0\u12479 \u12531 \u12497 \u12463 \u36074 ',\
+    'fat': '\uc0\u33026 \u36074 ',\
+    'carbs': '\uc0\u28845 \u27700 \u21270 \u29289 ',\
+    'fiber': '\uc0\u39135 \u29289 \u32330 \u32173 ',\
+    'sodium': '\uc0\u12490 \u12488 \u12522 \u12454 \u12512 ',\
+    'potassium': '\uc0\u12459 \u12522 \u12454 \u12512 ',\
+    'vitaminA': '\uc0\u12499 \u12479 \u12511 \u12531 A',\
+    'vitaminC': '\uc0\u12499 \u12479 \u12511 \u12531 C',\
+    'calcium': '\uc0\u12459 \u12523 \u12471 \u12454 \u12512 ',\
+    'iron': '\uc0\u37444 \u20998 '\
+  \};\
+  return nameMap[key] || key;\
+\}\
+// \uc0\u26628 \u39178 \u32032 \u12398 \u21336 \u20301 \u12434 \u21462 \u24471 \
+function getNutrientUnit(key) \{\
+  const unitMap = \{\
+    'calories': 'kcal',\
+    'protein': 'g',\
+    'fat': 'g',\
+    'carbs': 'g',\
+    'fiber': 'g',\
+    'sodium': 'mg',\
+    'potassium': 'mg',\
+    'vitaminA': '\uc0\u956 g',\
+    'vitaminC': 'mg',\
+    'calcium': 'mg',\
+    'iron': 'mg'\
+  \};\
+  return unitMap[key] || '';\
+\}\
+// \uc0\u39135 \u20107 \u12525 \u12464 \u12398 \u20445 \u23384 \u65288 API\u21462 \u24471 \u65289 \
+document.getElementById('save-food-log').addEventListener('click', function() \{\
+  if (!state.tempNutritionInfo) \{\
+    alert('\uc0\u26628 \u39178 \u24773 \u22577 \u12364 \u21462 \u24471 \u12373 \u12428 \u12390 \u12356 \u12414 \u12379 \u12435 ');\
+    return;\
+  \}\
+  const mealType = document.getElementById('meal-type').value;\
+  const date = document.getElementById('food-log-date').value;\
+  const foodLog = \{ ...state.tempNutritionInfo, mealType, date \};\
+  if (!state.foodLogs[date]) \{ state.foodLogs[date] = []; \}\
+  state.foodLogs[date].push(foodLog);\
+  saveToLocalStorage('foodLogs', state.foodLogs);\
+  document.getElementById('food-name').value = '';\
+  document.getElementById('food-quantity').value = '';\
+  document.getElementById('nutrition-info-container').classList.add('hidden');\
+  state.tempNutritionInfo = null;\
+  updateFoodLogDisplay();\
+  if (document.getElementById('tab-dashboard').classList.contains('active')) \{ updateDashboard(); \}\
+  alert('\uc0\u39135 \u20107 \u12434 \u35352 \u37682 \u12375 \u12414 \u12375 \u12383 ');\
+\});\
+// \uc0\u39135 \u20107 \u12525 \u12464 \u12398 \u20445 \u23384 \u65288 \u25163 \u21205 \u20837 \u21147 \u65289 \
+document.getElementById('save-custom-food').addEventListener('click', function() \{\
+  const foodName = document.getElementById('food-name').value.trim();\
+  const quantity = parseFloat(document.getElementById('food-quantity').value);\
+  const calories = parseFloat(document.getElementById('custom-calories').value);\
+  const protein = parseFloat(document.getElementById('custom-protein').value);\
+  const fat = parseFloat(document.getElementById('custom-fat').value);\
+  const carbs = parseFloat(document.getElementById('custom-carbs').value);\
+  if (!foodName || !quantity || !calories) \{\
+    alert('\uc0\u39135 \u21697 \u21517 \u12289 \u37327 \u12289 \u12459 \u12525 \u12522 \u12540 \u12399 \u24517 \u38920 \u12391 \u12377 ');\
+    return;\
+  \}\
+  const mealType = document.getElementById('meal-type').value;\
+  const date = document.getElementById('food-log-date').value;\
+  const foodLog = \{ name: foodName, quantity, calories, protein: protein || 0, fat: fat || 0, carbs: carbs || 0, mealType, date \};\
+  if (!state.foodLogs[date]) \{ state.foodLogs[date] = []; \}\
+  state.foodLogs[date].push(foodLog);\
+  saveToLocalStorage('foodLogs', state.foodLogs);\
+  document.getElementById('food-name').value = '';\
+  document.getElementById('food-quantity').value = '';\
+  document.getElementById('custom-calories').value = '';\
+  document.getElementById('custom-protein').value = '';\
+  document.getElementById('custom-fat').value = '';\
+  document.getElementById('custom-carbs').value = '';\
+  document.getElementById('custom-nutrition-form').classList.add('hidden');\
+  updateFoodLogDisplay();\
+  if (document.getElementById('tab-dashboard').classList.contains('active')) \{ updateDashboard(); \}\
+  alert('\uc0\u39135 \u20107 \u12434 \u35352 \u37682 \u12375 \u12414 \u12375 \u12383 ');\
+\});\
+// \uc0\u39135 \u20107 \u12525 \u12464 \u34920 \u31034 \u12398 \u26356 \u26032 \
+function updateFoodLogDisplay() \{\
+  const date = document.getElementById('food-log-date').value;\
+  const foodLogs = state.foodLogs[date] || [];\
+  const foodLogList = document.getElementById('food-log-list');\
+  foodLogList.innerHTML = '';\
+  if (foodLogs.length === 0) \{\
+    foodLogList.innerHTML = '<p class="text-gray-500">\uc0\u12371 \u12398 \u26085 \u12398 \u39135 \u20107 \u35352 \u37682 \u12399 \u12354 \u12426 \u12414 \u12379 \u12435 </p>';\
+    return;\
+  \}\
+  const mealGroups = \{\
+    breakfast: \{ title: '\uc0\u26397 \u39135 ', items: [] \},\
+    lunch: \{ title: '\uc0\u26172 \u39135 ', items: [] \},\
+    dinner: \{ title: '\uc0\u22805 \u39135 ', items: [] \},\
+    snack: \{ title: '\uc0\u38291 \u39135 ', items: [] \}\
+  \};\
+  foodLogs.forEach(food => \{ mealGroups[food.mealType].items.push(food); \});\
+  for (const [_, group] of Object.entries(mealGroups)) \{\
+    if (group.items.length > 0) \{\
+      const mealSection = document.createElement('div');\
+      mealSection.className = 'mb-4';\
+      mealSection.innerHTML = `<h3 class="font-bold text-lg mb-2">$\{group.title\}</h3>`;\
+      const foodList = document.createElement('ul');\
+      foodList.className = 'space-y-2';\
+      group.items.forEach((food, index) => \{\
+        const foodItem = document.createElement('li');\
+        foodItem.className = 'flex justify-between items-center border-b pb-2';\
+        const foodInfo = document.createElement('div');\
+        foodInfo.innerHTML = `\
+          <div class="font-medium">$\{food.name\} ($\{food.quantity\}g)</div>\
+          <div class="text-sm text-gray-600">\
+            $\{Math.round(food.calories)\} kcal\uc0\u12539 \u12479 \u12531 \u12497 \u12463 \u36074 : $\{food.protein || 0\}g\u12539 \u33026 \u36074 : $\{food.fat || 0\}g\u12539 \u28845 \u27700 \u21270 \u29289 : $\{food.carbs || 0\}g\
+          </div>\
+        `;\
+        const deleteButton = document.createElement('button');\
+        deleteButton.className = 'text-red-500 hover:text-red-700';\
+        deleteButton.innerHTML = '\uc0\u21066 \u38500 ';\
+        deleteButton.onclick = function() \{ deleteFoodLog(date, index); \};\
+        foodItem.appendChild(foodInfo);\
+        foodItem.appendChild(deleteButton);\
+        foodList.appendChild(foodItem);\
+      \});\
+      mealSection.appendChild(foodList);\
+      foodLogList.appendChild(mealSection);\
+    \}\
+  \}\
+  document.getElementById('food-log-date').addEventListener('change', function() \{ updateFoodLogDisplay(); \});\
+\}\
+// \uc0\u39135 \u20107 \u12525 \u12464 \u12398 \u21066 \u38500 \
+function deleteFoodLog(date, index) \{\
+  if (confirm('\uc0\u12371 \u12398 \u39135 \u20107 \u35352 \u37682 \u12434 \u21066 \u38500 \u12375 \u12390 \u12418 \u12424 \u12429 \u12375 \u12356 \u12391 \u12377 \u12363 \u65311 ')) \{\
+    state.foodLogs[date].splice(index, 1);\
+    if (state.foodLogs[date].length === 0) \{ delete state.foodLogs[date]; \}\
+    saveToLocalStorage('foodLogs', state.foodLogs);\
+    updateFoodLogDisplay();\
+    if (document.getElementById('tab-dashboard').classList.contains('active')) \{ updateDashboard(); \}\
+  \}\
+\}\
+// \uc0\u20307 \u37325 \u12525 \u12464 \u12398 \u20445 \u23384 \
+document.getElementById('save-weight-log').addEventListener('click', function() \{\
+  const date = document.getElementById('weight-date').value;\
+  const weight = parseFloat(document.getElementById('weight-value').value);\
+  const bodyFat = parseFloat(document.getElementById('body-fat-value').value);\
+  if (!date || !weight) \{ alert('\uc0\u26085 \u20184 \u12392 \u20307 \u37325 \u12399 \u24517 \u38920 \u12391 \u12377 '); return; \}\
+  const weightLog = \{ date, weight, bodyFat: isNaN(bodyFat) ? null : bodyFat \};\
+  const existingIndex = state.weightLogs.findIndex(log => log.date === date);\
+  if (existingIndex >= 0) \{\
+    state.weightLogs[existingIndex] = weightLog;\
+  \} else \{\
+    state.weightLogs.push(weightLog);\
+    state.weightLogs.sort((a, b) => new Date(a.date) - new Date(b.date));\
+  \}\
+  saveToLocalStorage('weightLogs', state.weightLogs);\
+  document.getElementById('weight-value').value = '';\
+  document.getElementById('body-fat-value').value = '';\
+  updateWeightLogDisplay();\
+  alert('\uc0\u20307 \u37325 \u12434 \u35352 \u37682 \u12375 \u12414 \u12375 \u12383 ');\
+\});\
+// \uc0\u20307 \u37325 \u12525 \u12464 \u34920 \u31034 \u12398 \u26356 \u26032 \
+function updateWeightLogDisplay() \{\
+  updateWeightChart();\
+  updateBodyFatChart();\
+  const weightLogList = document.getElementById('weight-log-list');\
+  weightLogList.innerHTML = '';\
+  if (state.weightLogs.length === 0) \{\
+    weightLogList.innerHTML = '<p class="text-gray-500">\uc0\u20307 \u37325 \u35352 \u37682 \u12399 \u12354 \u12426 \u12414 \u12379 \u12435 </p>';\
+    return;\
+  \}\
+  const sortedLogs = [...state.weightLogs].sort((a, b) => new Date(b.date) - new Date(a.date));\
+  sortedLogs.forEach((log, index) => \{\
+    const logItem = document.createElement('div');\
+    logItem.className = 'flex justify-between items-center border-b pb-2 pt-2';\
+    const dateObj = new Date(log.date);\
+    const formattedDate = `$\{dateObj.getFullYear()\}/$\{(dateObj.getMonth()+1).toString().padStart(2,'0')\}/$\{dateObj.getDate().toString().padStart(2,'0')\}`;\
+    logItem.innerHTML = `\
+      <div>\
+        <div class="font-medium">$\{formattedDate\}</div>\
+        <div class="text-sm text-gray-600">\
+          \uc0\u20307 \u37325 : $\{log.weight\} kg $\{log.bodyFat ? `\u12539 \u20307 \u33026 \u32938 \u29575 : $\{log.bodyFat\}%` : ''\}\
+        </div>\
+      </div>\
+      <button class="text-red-500 hover:text-red-700 delete-weight-log" data-index="$\{index\}">\uc0\u21066 \u38500 </button>\
+    `;\
+    weightLogList.appendChild(logItem);\
+  \});\
+  document.querySelectorAll('.delete-weight-log').forEach(button => \{\
+    button.addEventListener('click', function() \{\
+      const index = parseInt(this.getAttribute('data-index'));\
+      if (confirm('\uc0\u12371 \u12398 \u20307 \u37325 \u35352 \u37682 \u12434 \u21066 \u38500 \u12375 \u12390 \u12418 \u12424 \u12429 \u12375 \u12356 \u12391 \u12377 \u12363 \u65311 ')) \{\
+        state.weightLogs.splice(index, 1);\
+        saveToLocalStorage('weightLogs', state.weightLogs);\
+        updateWeightLogDisplay();\
+      \}\
+    \});\
+  \});\
+\}\
+// \uc0\u20307 \u37325 \u12481 \u12515 \u12540 \u12488 \u26356 \u26032 \
+function updateWeightChart() \{\
+  const ctx = document.getElementById('weight-chart').getContext('2d');\
+  if (window.weightChart) \{ window.weightChart.destroy(); \}\
+  if (state.weightLogs.length === 0) \{\
+    ctx.canvas.height = 50;\
+    ctx.font = '14px Arial';\
+    ctx.textAlign = 'center';\
+    ctx.fillText('\uc0\u20307 \u37325 \u35352 \u37682 \u12364 \u12354 \u12426 \u12414 \u12379 \u12435 ', ctx.canvas.width/2, 25);\
+    return;\
+  \}\
+  const sortedLogs = [...state.weightLogs].sort((a, b) => new Date(a.date) - new Date(b.date));\
+  const recentLogs = sortedLogs.slice(-30);\
+  const labels = recentLogs.map(log => \{\
+    const date = new Date(log.date);\
+    return `$\{(date.getMonth()+1)\}/$\{date.getDate()\}`;\
+  \});\
+  const data = \{\
+    labels: labels,\
+    datasets: [\{\
+      label: '\uc0\u20307 \u37325  (kg)',\
+      data: recentLogs.map(log => log.weight),\
+      borderColor: '#4F46E5',\
+      backgroundColor: 'rgba(79, 70, 229, 0.1)',\
+      tension: 0.1,\
+      fill: true\
+    \}]\
+  \};\
+  const options = \{\
+    responsive: true,\
+    maintainAspectRatio: false,\
+    scales: \{\
+      y: \{\
+        beginAtZero: false,\
+        suggestedMin: Math.min(...recentLogs.map(log => log.weight)) - 2,\
+        suggestedMax: Math.max(...recentLogs.map(log => log.weight)) + 2\
+      \}\
+    \},\
+    plugins: \{\
+      legend: \{ display: true, position: 'top' \}\
+    \}\
+  \};\
+  window.weightChart = new Chart(ctx, \{ type: 'line', data: data, options: options \});\
+\}\
+// \uc0\u20307 \u33026 \u32938 \u12481 \u12515 \u12540 \u12488 \u26356 \u26032 \
+function updateBodyFatChart() \{\
+  const ctx = document.getElementById('body-fat-chart').getContext('2d');\
+  if (window.bodyFatChart) \{ window.bodyFatChart.destroy(); \}\
+  const fatLogs = state.weightLogs.filter(log => log.bodyFat !== null);\
+  if (fatLogs.length === 0) \{\
+    ctx.canvas.height = 50;\
+    ctx.font = '14px Arial';\
+    ctx.textAlign = 'center';\
+    ctx.fillText('\uc0\u20307 \u33026 \u32938 \u29575 \u12398 \u35352 \u37682 \u12364 \u12354 \u12426 \u12414 \u12379 \u12435 ', ctx.canvas.width/2, 25);\
+    return;\
+  \}\
+  const sortedLogs = [...fatLogs].sort((a, b) => new Date(a.date) - new Date(b.date));\
+  const recentLogs = sortedLogs.slice(-30);\
+  const labels = recentLogs.map(log => \{\
+    const date = new Date(log.date);\
+    return `$\{(date.getMonth()+1)\}/$\{date.getDate()\}`;\
+  \});\
+  const data = \{\
+    labels: labels,\
+    datasets: [\{\
+      label: '\uc0\u20307 \u33026 \u32938 \u29575  (%)',\
+      data: recentLogs.map(log => log.bodyFat),\
+      borderColor: '#F59E0B',\
+      backgroundColor: 'rgba(245, 158, 11, 0.1)',\
+      tension: 0.1,\
+      fill: true\
+    \}]\
+  \};\
+  const options = \{\
+    responsive: true,\
+    maintainAspectRatio: false,\
+    scales: \{\
+      y: \{\
+        beginAtZero: false,\
+        suggestedMin: Math.min(...recentLogs.map(log => log.bodyFat)) - 2,\
+        suggestedMax: Math.max(...recentLogs.map(log => log.bodyFat)) + 2\
+      \}\
+    \},\
+    plugins: \{\
+      legend: \{ display: true, position: 'top' \}\
+    \}\
+  \};\
+  window.bodyFatChart = new Chart(ctx, \{ type: 'line', data: data, options: options \});\
+\}\
+// \uc0\u26628 \u39178 \u20998 \u26512 \u12398 \u26356 \u26032 \
+function updateNutritionAnalysis() \{\
+  const date = document.getElementById('nutrition-date').value;\
+  const foods = state.foodLogs[date] || [];\
+  if (foods.length === 0) \{\
+    document.getElementById('detailed-nutrients').innerHTML = '<p class="text-gray-500">\uc0\u12371 \u12398 \u26085 \u12398 \u39135 \u20107 \u35352 \u37682 \u12399 \u12354 \u12426 \u12414 \u12379 \u12435 </p>';\
+    const ctx = document.getElementById('nutrition-pfc-chart').getContext('2d');\
+    if (window.nutritionPfcChart) \{ window.nutritionPfcChart.destroy(); \}\
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);\
+    ctx.font = '14px Arial';\
+    ctx.textAlign = 'center';\
+    ctx.fillText('\uc0\u12487 \u12540 \u12479 \u12364 \u12354 \u12426 \u12414 \u12379 \u12435 ', ctx.canvas.width/2, ctx.canvas.height/2);\
+    return;\
+  \}\
+  updatePFCChart('nutrition-pfc-chart', foods);\
+  const detailedNutrients = document.getElementById('detailed-nutrients');\
+  detailedNutrients.innerHTML = '';\
+  const allNutrients = \{\};\
+  foods.forEach(food => \{\
+    Object.entries(food).forEach(([key, value]) => \{\
+      if (key !== 'name' && key !== 'mealType' && key !== 'date' && key !== 'quantity' && typeof value === 'number') \{\
+        allNutrients[key] = (allNutrients[key] || 0) + value;\
+      \}\
+    \});\
+  \});\
+  const nutrientMapping = \{\
+    'calories': \{ name: '\uc0\u12459 \u12525 \u12522 \u12540 ', unit: 'kcal', target: state.profile ? state.profile.targetCalories : 2000 \},\
+    'protein': \{ name: '\uc0\u12479 \u12531 \u12497 \u12463 \u36074 ', unit: 'g', target: state.profile ? state.profile.macros.protein : 60 \},\
+    'fat': \{ name: '\uc0\u33026 \u36074 ', unit: 'g', target: state.profile ? state.profile.macros.fat : 60 \},\
+    'carbs': \{ name: '\uc0\u28845 \u27700 \u21270 \u29289 ', unit: 'g', target: state.profile ? state.profile.macros.carbs : 300 \},\
+    'fiber': \{ name: '\uc0\u39135 \u29289 \u32330 \u32173 ', unit: 'g', target: 20 \},\
+    'sugar': \{ name: '\uc0\u31958 \u36074 ', unit: 'g', target: 25 \},\
+    'sodium': \{ name: '\uc0\u12490 \u12488 \u12522 \u12454 \u12512 ', unit: 'mg', target: 2300 \},\
+    'potassium': \{ name: '\uc0\u12459 \u12522 \u12454 \u12512 ', unit: 'mg', target: 3500 \},\
+    'calcium': \{ name: '\uc0\u12459 \u12523 \u12471 \u12454 \u12512 ', unit: 'mg', target: 800 \},\
+    'iron': \{ name: '\uc0\u37444 \u20998 ', unit: 'mg', target: 8 \},\
+    'vitaminA': \{ name: '\uc0\u12499 \u12479 \u12511 \u12531 A', unit: '\u956 g', target: 800 \},\
+    'vitaminC': \{ name: '\uc0\u12499 \u12479 \u12511 \u12531 C', unit: 'mg', target: 100 \}\
+  \};\
+  const table = document.createElement('table');\
+  table.className = 'w-full border-collapse';\
+  table.innerHTML = `\
+    <thead>\
+      <tr class="bg-gray-100">\
+        <th class="py-2 px-4 text-left">\uc0\u26628 \u39178 \u32032 </th>\
+        <th class="py-2 px-4 text-right">\uc0\u25666 \u21462 \u37327 </th>\
+        <th class="py-2 px-4 text-right">\uc0\u30446 \u27161 </th>\
+        <th class="py-2 px-4 text-right">\uc0\u36948 \u25104 \u29575 </th>\
+      </tr>\
+    </thead>\
+    <tbody id="nutrients-table-body"></tbody>\
+  `;\
+  detailedNutrients.appendChild(table);\
+  const tableBody = document.getElementById('nutrients-table-body');\
+  Object.entries(allNutrients).forEach(([key, value]) => \{\
+    if (nutrientMapping[key]) \{\
+      const \{ name, unit, target \} = nutrientMapping[key];\
+      const percentage = Math.round((value / target) * 100);\
+      const row = document.createElement('tr');\
+      row.className = 'border-b';\
+      row.innerHTML = `\
+        <td class="py-2 px-4">$\{name\}</td>\
+        <td class="py-2 px-4 text-right">$\{Math.round(value*10)/10\} $\{unit\}</td>\
+        <td class="py-2 px-4 text-right">$\{target\} $\{unit\}</td>\
+        <td class="py-2 px-4 text-right">$\{percentage\}%</td>\
+      `;\
+      tableBody.appendChild(row);\
+    \}\
+  \});\
+  document.getElementById('nutrition-date').addEventListener('change', function() \{ updateNutritionAnalysis(); \});\
+\}\
+// \uc0\u26628 \u39178 \u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u21462 \u24471 \u65288 \u25913 \u20462 \u28168 \u12415 \u65289 \
+document.getElementById('get-nutrition-feedback').addEventListener('click', async function() \{\
+  const date = document.getElementById('nutrition-date').value;\
+  const foods = state.foodLogs[date] || [];\
+  if (!foods.length) \{ alert('\uc0\u12371 \u12398 \u26085 \u12398 \u39135 \u20107 \u35352 \u37682 \u12364 \u12354 \u12426 \u12414 \u12379 \u12435 '); return; \}\
+  if (!state.apiKey) \{ alert('API\uc0\u12461 \u12540 \u12364 \u35373 \u23450 \u12373 \u12428 \u12390 \u12356 \u12414 \u12379 \u12435 \u12290 \u35373 \u23450 \u12479 \u12502 \u12363 \u12425 \u35373 \u23450 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 '); return; \}\
+  const nutritionFeedback = document.getElementById('nutrition-feedback');\
+  nutritionFeedback.innerHTML = '<p class="text-center">\uc0\u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u12434 \u21462 \u24471 \u20013 ...</p>';\
+  let foodCaloriesHTML = '<div class="mb-4"><h3 class="font-bold text-lg">\uc0\u39135 \u21697 \u12372 \u12392 \u12398 \u12459 \u12525 \u12522 \u12540 </h3><ul>';\
+  foods.forEach(food => \{\
+    foodCaloriesHTML += `<li>$\{food.name\} ($\{food.quantity\}g): $\{Math.round(food.calories)\} kcal</li>`;\
+  \});\
+  foodCaloriesHTML += '</ul></div>';\
+  let foodSummary = '';\
+  foods.forEach(food => \{\
+    foodSummary += `- $\{food.name\} ($\{food.quantity\}g): $\{Math.round(food.calories)\}kcal\uc0\u12289 \u12479 \u12531 \u12497 \u12463 \u36074 $\{food.protein||0\}g\u12289 \u33026 \u36074 $\{food.fat||0\}g\u12289 \u28845 \u27700 \u21270 \u29289 $\{food.carbs||0\}g\\n`;\
+  \});\
+  const allNutrients = \{\};\
+  foods.forEach(food => \{\
+    Object.entries(food).forEach(([key, value]) => \{\
+      if (key !== 'name' && key !== 'mealType' && key !== 'date' && key !== 'quantity' && typeof value === 'number') \{\
+        allNutrients[key] = (allNutrients[key] || 0) + value;\
+      \}\
+    \});\
+  \});\
+  let nutrientSummary = '';\
+  const nutrientMapping = \{\
+    'calories': '\uc0\u12459 \u12525 \u12522 \u12540  (kcal)',\
+    'protein': '\uc0\u12479 \u12531 \u12497 \u12463 \u36074  (g)',\
+    'fat': '\uc0\u33026 \u36074  (g)',\
+    'carbs': '\uc0\u28845 \u27700 \u21270 \u29289  (g)',\
+    'fiber': '\uc0\u39135 \u29289 \u32330 \u32173  (g)',\
+    'sugar': '\uc0\u31958 \u36074  (g)',\
+    'sodium': '\uc0\u12490 \u12488 \u12522 \u12454 \u12512  (mg)',\
+    'potassium': '\uc0\u12459 \u12522 \u12454 \u12512  (mg)',\
+    'calcium': '\uc0\u12459 \u12523 \u12471 \u12454 \u12512  (mg)',\
+    'iron': '\uc0\u37444 \u20998  (mg)',\
+    'vitaminA': '\uc0\u12499 \u12479 \u12511 \u12531 A (\u956 g)',\
+    'vitaminC': '\uc0\u12499 \u12479 \u12511 \u12531 C (mg)'\
+  \};\
+  Object.entries(allNutrients).forEach(([key, value]) => \{\
+    if (nutrientMapping[key]) nutrientSummary += `- $\{nutrientMapping[key]\}: $\{Math.round(value*10)/10\}\\n`;\
+  \});\
+  const prompt = `\
+            \uc0\u20197 \u19979 \u12399 $\{date\}\u12398 \u39135 \u20107 \u35352 \u37682 \u12391 \u12377 \u65306 \
+            \
+            $\{foodSummary\}\
+            \
+            \uc0\u26628 \u39178 \u32032 \u21512 \u35336 :\
+            $\{nutrientSummary\}\
+            \
+            \uc0\u12371 \u12428 \u12425 \u12398 \u39135 \u20107 \u12392 \u26628 \u39178 \u32032 \u25666 \u21462 \u12395 \u12388 \u12356 \u12390 \u12398 \u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u12434 \u25552 \u20379 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 \u29305 \u12395 \u20197 \u19979 \u12398 \u28857 \u12395 \u12388 \u12356 \u12390 \u20998 \u26512 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u65306 \
+            1. \uc0\u26628 \u39178 \u12496 \u12521 \u12531 \u12473 \u12399 \u36969 \u20999 \u12363 \
+            2. \uc0\u25666 \u21462 \u12375 \u12383 \u26628 \u39178 \u32032 \u12364 \u20307 \u12395 \u19982 \u12360 \u12427 \u12513 \u12522 \u12483 \u12488 \
+            3. \uc0\u19981 \u36275 \u12414 \u12383 \u12399 \u36942 \u21104 \u12394 \u26628 \u39178 \u32032 \u12364 \u12354 \u12428 \u12400 \u12289 \u12381 \u12398 \u12487 \u12513 \u12522 \u12483 \u12488 \u12392 \u25913 \u21892 \u26041 \u27861 \
+            4. \uc0\u20840 \u20307 \u30340 \u12394 \u12450 \u12489 \u12496 \u12452 \u12473 \
+            \
+            \uc0\u12394 \u12362 \u12289 \u29702 \u24819 \u30340 \u12394 PFC\u12496 \u12521 \u12531 \u12473 \u12399 \u12289 \u12479 \u12531 \u12497 \u12463 \u36074 :20%\u12289 \u33026 \u36074 :30%\u12289 \u28845 \u27700 \u21270 \u29289 :50%\u31243 \u24230 \u12391 \u12377 \u12290 \
+            `;\
+  try \{\
+    const response = await callOpenAI(prompt);\
+    if (!response) throw new Error('API\uc0\u12363 \u12425 \u12398 \u24540 \u31572 \u12364 \u12354 \u12426 \u12414 \u12379 \u12435 ');\
+    nutritionFeedback.innerHTML = foodCaloriesHTML;\
+    response.split('\\n\\n').forEach(paragraph => \{\
+      if (paragraph.trim()) \{\
+        const p = document.createElement('p');\
+        p.className = 'mb-3';\
+        p.textContent = paragraph;\
+        nutritionFeedback.appendChild(p);\
+      \}\
+    \});\
+  \} catch (error) \{\
+    console.error('\uc0\u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u21462 \u24471 \u12456 \u12521 \u12540 :', error);\
+    nutritionFeedback.innerHTML = '<p class="text-red-500">\uc0\u12501 \u12451 \u12540 \u12489 \u12496 \u12483 \u12463 \u12434 \u21462 \u24471 \u12391 \u12365 \u12414 \u12379 \u12435 \u12391 \u12375 \u12383 \u12290 </p>';\
+  \}\
+\});\
+// \uc0\u12503 \u12525 \u12501 \u12451 \u12540 \u12523 \u26356 \u26032 \
+document.getElementById('update-profile').addEventListener('click', function() \{\
+  const gender = document.getElementById('settings-gender').value;\
+  const age = parseInt(document.getElementById('settings-age').value);\
+  const height = parseFloat(document.getElementById('settings-height').value);\
+  const activityLevel = parseFloat(document.getElementById('settings-activity').value);\
+  const goal = document.getElementById('settings-goal').value;\
+  if (!age || !height || !activityLevel) \{\
+    alert('\uc0\u24517 \u38920 \u38917 \u30446 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 ');\
+    return;\
+  \}\
+  let weight = state.profile ? state.profile.weight : 0;\
+  let bodyFat = state.profile ? state.profile.bodyFat : 0;\
+  if (state.weightLogs.length > 0) \{\
+    const sortedLogs = [...state.weightLogs].sort((a, b) => new Date(b.date) - new Date(a.date));\
+    weight = sortedLogs[0].weight;\
+    bodyFat = sortedLogs[0].bodyFat || bodyFat;\
+  \}\
+  let bmr;\
+  if (gender === 'male') \{\
+    bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);\
+  \} else \{\
+    bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);\
+  \}\
+  let tdee = bmr * activityLevel;\
+  let targetCalories;\
+  if (goal === 'lose') \{\
+    targetCalories = tdee - 500;\
+  \} else if (goal === 'gain') \{\
+    targetCalories = tdee + 500;\
+  \} else \{\
+    targetCalories = tdee;\
+  \}\
+  const proteinRatio = 0.20;\
+  const fatRatio = 0.30;\
+  const carbRatio = 0.50;\
+  const proteinCal = targetCalories * proteinRatio;\
+  const fatCal = targetCalories * fatRatio;\
+  const carbCal = targetCalories * carbRatio;\
+  const proteinGrams = proteinCal / 4;\
+  const fatGrams = fatCal / 9;\
+  const carbGrams = carbCal / 4;\
+  const profile = \{\
+    gender, age, height, weight, bodyFat, activityLevel, goal, bmr, tdee, targetCalories,\
+    macros: \{\
+      protein: Math.round(proteinGrams),\
+      fat: Math.round(fatGrams),\
+      carbs: Math.round(carbGrams)\
+    \}\
+  \};\
+  state.profile = profile;\
+  saveToLocalStorage('userProfile', profile);\
+  updateDashboard();\
+  alert('\uc0\u12503 \u12525 \u12501 \u12451 \u12540 \u12523 \u12434 \u26356 \u26032 \u12375 \u12414 \u12375 \u12383 ');\
+\});\
+// API\uc0\u12461 \u12540 \u26356 \u26032 \
+document.getElementById('update-api-key').addEventListener('click', function() \{\
+  const apiKey = document.getElementById('settings-api-key').value.trim();\
+  if (!apiKey) \{\
+    alert('API\uc0\u12461 \u12540 \u12434 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 ');\
+    return;\
+  \}\
+  state.apiKey = apiKey;\
+  saveToLocalStorage('apiKey', apiKey);\
+  alert('API\uc0\u12461 \u12540 \u12434 \u26356 \u26032 \u12375 \u12414 \u12375 \u12383 ');\
+\});\
+// \uc0\u12487 \u12540 \u12479 \u12456 \u12463 \u12473 \u12509 \u12540 \u12488 \
+document.getElementById('export-data').addEventListener('click', function() \{\
+  const exportData = \{ profile: state.profile, foodLogs: state.foodLogs, weightLogs: state.weightLogs \};\
+  const dataStr = JSON.stringify(exportData);\
+  const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);\
+  const exportFileDefaultName = `nutrition_app_data_$\{new Date().toISOString().split('T')[0]\}.json`;\
+  const linkElement = document.createElement('a');\
+  linkElement.setAttribute('href', dataUri);\
+  linkElement.setAttribute('download', exportFileDefaultName);\
+  linkElement.click();\
+\});\
+// \uc0\u12487 \u12540 \u12479 \u12452 \u12531 \u12509 \u12540 \u12488 \
+document.getElementById('import-data').addEventListener('click', function() \{\
+  document.getElementById('import-file').click();\
+\});\
+document.getElementById('import-file').addEventListener('change', function(event) \{\
+  const file = event.target.files[0];\
+  if (!file) \{ return; \}\
+  const reader = new FileReader();\
+  reader.onload = function(e) \{\
+    try \{\
+      const importedData = JSON.parse(e.target.result);\
+      if (importedData.profile) \{\
+        state.profile = importedData.profile;\
+        saveToLocalStorage('userProfile', importedData.profile);\
+      \}\
+      if (importedData.foodLogs) \{\
+        state.foodLogs = importedData.foodLogs;\
+        saveToLocalStorage('foodLogs', importedData.foodLogs);\
+      \}\
+      if (importedData.weightLogs) \{\
+        state.weightLogs = importedData.weightLogs;\
+        saveToLocalStorage('weightLogs', importedData.weightLogs);\
+      \}\
+      initApp();\
+      alert('\uc0\u12487 \u12540 \u12479 \u12434 \u12452 \u12531 \u12509 \u12540 \u12488 \u12375 \u12414 \u12375 \u12383 ');\
+    \} catch (error) \{\
+      console.error('\uc0\u12487 \u12540 \u12479 \u12452 \u12531 \u12509 \u12540 \u12488 \u12456 \u12521 \u12540 :', error);\
+      alert('\uc0\u12487 \u12540 \u12479 \u12398 \u12452 \u12531 \u12509 \u12540 \u12488 \u12395 \u22833 \u25943 \u12375 \u12414 \u12375 \u12383 \u12290 \u12501 \u12449 \u12452 \u12523 \u24418 \u24335 \u12364 \u27491 \u12375 \u12367 \u12354 \u12426 \u12414 \u12379 \u12435 \u12290 ');\
+    \}\
+    event.target.value = '';\
+  \};\
+  reader.readAsText(file);\
+\});\
+// \uc0\u12487 \u12540 \u12479 \u12522 \u12475 \u12483 \u12488 \
+document.getElementById('reset-data').addEventListener('click', function() \{\
+  if (confirm('\uc0\u12377 \u12409 \u12390 \u12398 \u12487 \u12540 \u12479 \u12434 \u12522 \u12475 \u12483 \u12488 \u12375 \u12414 \u12377 \u12363 \u65311 \u12371 \u12398 \u25805 \u20316 \u12399 \u20803 \u12395 \u25147 \u12379 \u12414 \u12379 \u12435 \u12290 ')) \{\
+    localStorage.removeItem('userProfile');\
+    localStorage.removeItem('foodLogs');\
+    localStorage.removeItem('weightLogs');\
+    state.profile = null;\
+    state.foodLogs = \{\};\
+    state.weightLogs = [];\
+    document.getElementById('userProfileModal').style.display = 'flex';\
+    initApp();\
+    alert('\uc0\u12377 \u12409 \u12390 \u12398 \u12487 \u12540 \u12479 \u12364 \u12522 \u12475 \u12483 \u12488 \u12373 \u12428 \u12414 \u12375 \u12383 ');\
+  \}\
+\});\
+document.getElementById('food-log-date').addEventListener('change', function() \{ updateFoodLogDisplay(); \});\
+document.getElementById('nutrition-date').addEventListener('change', function() \{ updateNutritionAnalysis(); \});\
+initApp();\
+</script>\
+</body>\
+</html>}
