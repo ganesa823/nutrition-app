@@ -21,6 +21,9 @@
     border-color: #4f46e5;
     transform: scale(1.01);
   }
+  .drop-zone * {
+    pointer-events: none;
+  }
   .file-card {
     background: white;
     border-radius: 12px;
@@ -254,7 +257,7 @@ const fileInput = document.getElementById('fileInput');
 ['dragleave', 'drop'].forEach(e => {
   dropZone.addEventListener(e, (ev) => { ev.preventDefault(); dropZone.classList.remove('drag-over'); });
 });
-dropZone.addEventListener('drop', (e) => { handleFiles(e.dataTransfer.files); });
+dropZone.addEventListener('drop', (e) => { e.preventDefault(); e.stopPropagation(); handleFiles(e.dataTransfer.files); });
 fileInput.addEventListener('change', (e) => { handleFiles(e.target.files); fileInput.value = ''; });
 
 function handleFiles(fileList) {
